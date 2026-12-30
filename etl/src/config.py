@@ -13,7 +13,7 @@ PROJECT_ROOT = BASE_DIR.parent
 
 ENV_FILE = PROJECT_ROOT / ".env"
 
-RAW_DIR = BASE_DIR / "data" / "raw"
+RAW_ROOT_DIR = BASE_DIR / "data" / "raw"
 
 # ============================================================
 # CARREGAR .ENV
@@ -87,6 +87,8 @@ if mes < 1 or mes > 12:
         "Mês inválido em COMPETENCIA: "
         f"{COMPETENCIA}"
     )
+
+RAW_DIR = RAW_ROOT_DIR / COMPETENCIA
 
 # ============================================================
 # COMPETÊNCIA - JUNTA COMERCIAL

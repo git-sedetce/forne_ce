@@ -3,7 +3,7 @@ import csv
 import time
 from datetime import datetime, timedelta
 
-from config import RAW_DIR, COMPETENCIA_JUNTA
+from config import RAW_ROOT_DIR, COMPETENCIA_JUNTA
 from database import get_connection
 from services.carga_service import (
     iniciar_carga,
@@ -20,9 +20,9 @@ from services.carga_service import (
 
 TIPO_CARGA = "JUNTA_EMPRESAS"
 
-JUNTA_RAW_DIR = RAW_DIR / "junta"
+JUNTA_RAW_DIR = RAW_ROOT_DIR / "junta"
 
-PADRAO_ARQUIVO = "DADOS_DE_EMPRESAS_NO_ESTADO_CE_*.csv"
+PADRAO_ARQUIVO = "DADOS_DE_EMPRESAS_NO_ESTADO_CE_202612.csv"
 
 TAMANHO_LOTE = 10_000
 

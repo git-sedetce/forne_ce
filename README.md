@@ -1320,13 +1320,14 @@ tqdm==4.67.1
 
 
 
-Os arquivos ZIP devem ser colocados em:
+Os arquivos ZIP da Receita Federal devem ficar na pasta da competência definida
+em `COMPETENCIA` no `.env` (por exemplo, `etl/data/raw/2026-12/`):
 
 
 
 \`\`\`text
 
-etl/data/raw/
+etl/data/raw/AAAA-MM/
 
 \`\`\`
 
@@ -1346,7 +1347,7 @@ Estrutura esperada:
 
 \`\`\`text
 
-etl/data/raw/
+etl/data/raw/AAAA-MM/
 
 │
 
@@ -2500,7 +2501,7 @@ Também é possível testar:
 
 git check-ignore -v .env
 
-git check-ignore -v etl/data/raw/Empresas0.zip
+git check-ignore -v etl/data/raw/2026-12/Empresas0.zip
 
 git check-ignore -v etl/.venv/bin/python
 
@@ -2928,8 +2929,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-# Colocar os ZIPs em:
-# etl/data/raw/
+# Colocar os ZIPs em etl/data/raw/<COMPETENCIA>/, conforme o .env.
 
 # Validar
 PYTHONPATH=src python src/run_etl.py --check
